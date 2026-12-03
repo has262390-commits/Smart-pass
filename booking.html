@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Ticket | Smart Pass Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Smart<span>Pass</span> Services</a>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fleet.html">Our Fleet</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="booking.html" class="btn-nav active">Book Ticket</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Smart Seat Reservation</h2>
+      <p>Select your route, pick your preferred seats on the bus layout, and generate your e-ticket</p>
+    </div>
+
+    <div class="booking-layout">
+      <!-- Left: Passenger & Trip Form -->
+      <div class="card" style="padding: 2rem;">
+        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">1. Trip & Passenger Details</h3>
+        <form id="bookingForm" onsubmit="confirmBooking(event)">
+          <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group">
+              <label for="bookFrom">From</label>
+              <select id="bookFrom" onchange="calculateTotal()" required>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Eldoret">Eldoret</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bookTo">To</label>
+              <select id="bookTo" onchange="calculateTotal()" required>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Eldoret">Eldoret</option>
+                <option value="Nakuru">Nakuru</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group">
+              <label for="bookDate">Departure Date</label>
+              <input type="date" id="bookDate" required>
+            </div>
+            <div class="form-group">
+              <label for="bookTime">Departure Shift</label>
+              <select id="bookTime" required>
+                <option value="08:00 AM (Morning Express)">08:00 AM (Morning Express)</option>
+                <option value="02:00 PM (Afternoon Cruiser)">02:00 PM (Afternoon Cruiser)</option>
+                <option value="10:00 PM (Night VIP Sleeper)">10:00 PM (Night VIP Sleeper)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="coachClass">Coach Section Class</label>
+            <select id="coachClass" onchange="calculateTotal()">
+              <option value="Economy">Standard Economy (Base Fare)</option>
+              <option value="Business">Business Executive (+KES 300/seat)</option>
+              <option value="VIP">VIP Royal Lounge (+KES 700/seat)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="passengerName">Full Name (As per ID/Passport)</label>
+            <input type="text" id="passengerName" placeholder="e.g. Naomi Wanjiku" required>
+          </div>
+
+          <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="form-group">
+              <label for="passengerPhone">Phone Number (M-Pesa / SMS)</label>
+              <input type="tel" id="passengerPhone" placeholder="e.g. 0712345678" required>
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod">
+                <option value="M-Pesa Express">M-Pesa Express</option>
+                <option value="SmartPass Wallet">SmartPass Wallet</option>
+                <option value="Visa / Mastercard">Visa / Mastercard</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <p><strong>Selected Seats:</strong> <span id="selectedSeatsDisplay" style="color: var(--accent-hover);">None</span></p>
+            <p style="font-size: 1.2rem; margin-top: 0.5rem;"><strong>Total Fare:</strong> KES <span id="totalFareDisplay">0</span></p>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Confirm & Generate Smart Pass</button>
+        </form>
+      </div>
+
+      <!-- Right: Interactive Bus Seat Map -->
+      <div class="bus-cabin">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">2. Select Your Seats</h3>
+        
+        <div class="seat-legend">
+          <div class="legend-item"><div class="seat-sample" style="background:#e2e8f0;"></div> Available</div>
+          <div class="legend-item"><div class="seat-sample" style="background:var(--accent);"></div> Selected</div>
+          <div class="legend-item"><div class="seat-sample" style="background:#94a3b8;"></div> Booked</div>
+        </div>
+
+        <div class="driver-deck">
+          <span>🚪 Entry Door</span>
+          <span>🛞 Driver</span>
+        </div>
+
+        <div class="seat-grid" id="seatGrid">
+          <!-- Seats generated dynamically by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Digital Boarding Pass Modal -->
+  <div class="modal" id="ticketModal">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <h2>SMART PASS E-TICKET</h2>
+        <p id="ticketRef" style="color: var(--accent); font-weight: bold; margin-top: 5px;">REF: #SPS-89421</p>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-row"><span>Passenger:</span><span id="tName">-</span></div>
+        <div class="ticket-row"><span>Route:</span><span id="tRoute">-</span></div>
+        <div class="ticket-row"><span>Date & Time:</span><span id="tDateTime">-</span></div>
+        <div class="ticket-row"><span>Coach Section:</span><span id="tClass">-</span></div>
+        <div class="ticket-row"><span>Seat Numbers:</span><span id="tSeats">-</span></div>
+        <div class="ticket-row"><span>Amount Paid:</span><span id="tAmount">-</span></div>
+        <div style="text-align: center; margin: 1.5rem 0;">
+          <div style="background: #f1f5f9; padding: 10px; font-family: monospace; letter-spacing: 3px; font-weight: bold;">
+            ||||| |||| ||| ||||| ||||
+          </div>
+          <small style="color: var(--text-muted);">Present this digital pass at the boarding gate</small>
+        </div>
+        <button onclick="closeModal()" class="btn-primary" style="width: 100%;">Done & Print Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="copyright">
+      &copy; 2026 Smart Pass Services. University Web Development Project.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

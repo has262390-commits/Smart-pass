@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Smart Pass Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Smart<span>Pass</span> Services</a>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fleet.html">Our Fleet</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="booking.html" class="btn-nav">Book Ticket</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Get In Touch</h2>
+      <p>Have questions about bookings, parcels, or private charters? Our team is here 24/7.</p>
+    </div>
+
+    <div class="booking-layout">
+      <div class="card" style="padding: 2rem;">
+        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Send Us a Message</h3>
+        <form onsubmit="submitContact(event)">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" required placeholder="Enter your full name">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" required placeholder="you@example.com">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="cSubject">Inquiry Type</label>
+            <select id="cSubject">
+              <option>Ticket Rescheduling / Refund</option>
+              <option>Parcel Tracking</option>
+              <option>Private Bus Hire Quote</option>
+              <option>General Feedback</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" rows="4" required placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+
+      <div class="grid-3" style="grid-template-columns: 1fr; gap: 1.5rem;">
+        <div class="card" style="padding: 1.5rem;">
+          <h3>🏢 Nairobi Head Office</h3>
+          <p style="color: var(--text-muted);">Accra Road, SmartPass Plaza, Ground Floor<br>Open: 24 Hours Daily<br>Tel: +254 700 123 456</p>
+        </div>
+        <div class="card" style="padding: 1.5rem;">
+          <h3>🌴 Mombasa Terminal</h3>
+          <p style="color: var(--text-muted);">Mwembe Tayari Stage, Bay 4<br>Open: 05:00 AM – 11:30 PM<br>Tel: +254 711 987 654</p>
+        </div>
+        <div class="card" style="padding: 1.5rem;">
+          <h3>🌊 Kisumu Lakeside Hub</h3>
+          <p style="color: var(--text-muted);">Oginga Odinga Street, Booking Lounge<br>Open: 05:30 AM – 11:00 PM<br>Tel: +254 722 456 789</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="copyright">
+      &copy; 2026 Smart Pass Services. University Web Development Project.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

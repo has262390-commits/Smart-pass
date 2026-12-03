@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Pass Services | Modern Intercity Bus Travel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Smart<span>Pass</span> Services</a>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="fleet.html">Our Fleet</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="booking.html" class="btn-nav">Book Ticket</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Travel Smarter, Safer & In Comfort</h1>
+    <p>Experience seamless intercity travel across major routes with real-time seat selection, Wi-Fi enabled luxury coaches, and instant digital boarding passes.</p>
+    <a href="fleet.html" class="btn-primary">Explore Coach Classes</a>
+  </section>
+
+  <form class="search-box" onsubmit="quickSearch(event)">
+    <div class="form-group">
+      <label for="quickFrom">Departure City</label>
+      <select id="quickFrom" required>
+        <option value="Nairobi">Nairobi</option>
+        <option value="Mombasa">Mombasa</option>
+        <option value="Kisumu">Kisumu</option>
+        <option value="Nakuru">Nakuru</option>
+        <option value="Eldoret">Eldoret</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="quickTo">Destination City</label>
+      <select id="quickTo" required>
+        <option value="Mombasa">Mombasa</option>
+        <option value="Nairobi">Nairobi</option>
+        <option value="Kisumu">Kisumu</option>
+        <option value="Eldoret">Eldoret</option>
+        <option value="Nakuru">Nakuru</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="quickDate">Travel Date</label>
+      <input type="date" id="quickDate" required>
+    </div>
+    <button type="submit" class="btn-primary">Find Buses</button>
+  </form>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Popular Express Routes</h2>
+      <p>Daily departures with guaranteed punctuality and onboard comfort</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Route 1 -->
+      <div class="card">
+        <svg viewBox="0 0 400 180" style="width:100%; height:180px; display:block; background:#0f172a;">
+          <rect width="400" height="180" fill="#1e293b"/>
+          <circle cx="330" cy="45" r="22" fill="#f59e0b" opacity="0.85"/>
+          <rect x="70" y="75" width="260" height="65" rx="12" fill="#f8fafc"/>
+          <rect x="85" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="140" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="195" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="250" y="88" width="65" height="25" rx="4" fill="#f59e0b"/>
+          <circle cx="120" cy="142" r="16" fill="#0f172a" stroke="#f59e0b" stroke-width="4"/>
+          <circle cx="280" cy="142" r="16" fill="#0f172a" stroke="#f59e0b" stroke-width="4"/>
+          <text x="200" y="35" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">COASTAL EXPRESS • NBO ⇄ MBA</text>
+        </svg>
+        <div class="card-body">
+          <span class="badge">KES 1,800 • 8 Hours</span>
+          <h3>Nairobi ⇄ Mombasa</h3>
+          <p>Day & Night Executive coaches along the scenic Mombasa highway.</p>
+          <ul>
+            <li>Free High-Speed Wi-Fi</li>
+            <li>USB Charging Ports</li>
+            <li>Complimentary Refreshments</li>
+          </ul>
+          <a href="booking.html?from=Nairobi&to=Mombasa" class="btn-primary" style="width:100%">Select Route</a>
+        </div>
+      </div>
+
+      <!-- Route 2 -->
+      <div class="card">
+        <svg viewBox="0 0 400 180" style="width:100%; height:180px; display:block; background:#0f172a;">
+          <rect width="400" height="180" fill="#0f172a"/>
+          <path d="M0 140 Q100 120 200 140 T400 140 L400 180 L0 180 Z" fill="#1d4ed8" opacity="0.5"/>
+          <rect x="70" y="75" width="260" height="65" rx="12" fill="#f59e0b"/>
+          <rect x="85" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="140" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="195" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="250" y="88" width="65" height="25" rx="4" fill="#ffffff"/>
+          <circle cx="120" cy="142" r="16" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+          <circle cx="280" cy="142" r="16" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+          <text x="200" y="35" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">LAKESIDE SHUTTLE • NBO ⇄ KSM</text>
+        </svg>
+        <div class="card-body">
+          <span class="badge">KES 1,500 • 6.5 Hours</span>
+          <h3>Nairobi ⇄ Kisumu</h3>
+          <p>Direct lakeside express service via Nakuru and Kericho.</p>
+          <ul>
+            <li>Reclining Leather Seats</li>
+            <li>GPS Speed Monitoring</li>
+            <li>Onboard Entertainment</li>
+          </ul>
+          <a href="booking.html?from=Nairobi&to=Kisumu" class="btn-primary" style="width:100%">Select Route</a>
+        </div>
+      </div>
+
+      <!-- Route 3 -->
+      <div class="card">
+        <svg viewBox="0 0 400 180" style="width:100%; height:180px; display:block; background:#0f172a;">
+          <rect width="400" height="180" fill="#1e293b"/>
+          <polygon points="0,150 90,65 180,150" fill="#334155"/>
+          <polygon points="140,150 250,55 360,150" fill="#475569"/>
+          <rect x="70" y="75" width="260" height="65" rx="12" fill="#f8fafc"/>
+          <rect x="85" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="140" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="195" y="88" width="45" height="25" rx="4" fill="#0f172a"/>
+          <rect x="250" y="88" width="65" height="25" rx="4" fill="#f59e0b"/>
+          <circle cx="120" cy="142" r="16" fill="#0f172a" stroke="#f59e0b" stroke-width="4"/>
+          <circle cx="280" cy="142" r="16" fill="#0f172a" stroke="#f59e0b" stroke-width="4"/>
+          <text x="200" y="35" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">RIFT VALLEY LINER • NBO ⇄ ELD</text>
+        </svg>
+        <div class="card-body">
+          <span class="badge">KES 1,300 • 5.5 Hours</span>
+          <h3>Nairobi ⇄ Eldoret</h3>
+          <p>Smooth Rift Valley transit with multiple flexible departure times.</p>
+          <ul>
+            <li>Extra Legroom Cabin</li>
+            <li>Air-Conditioned Interior</li>
+            <li>24/7 Customer Support</li>
+          </ul>
+          <a href="booking.html?from=Nairobi&to=Eldoret" class="btn-primary" style="width:100%">Select Route</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Smart Pass Services</h4>
+        <p>Redefining road transport through smart digital ticketing, safety compliance, and unmatched hospitality.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="fleet.html">Fleet & Sections</a>
+        <a href="booking.html">Book a Seat</a>
+        <a href="about.html">About Us</a>
+      </div>
+      <div>
+        <h4>Contact Hub</h4>
+        <p>📍 Accra Road Terminal, Nairobi</p>
+        <p>📞 +254 700 123 456</p>
+        <p>✉️ support@smartpass.co.ke</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Smart Pass Services. University Web Development Project.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
